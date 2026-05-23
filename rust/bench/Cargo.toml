@@ -1,0 +1,13 @@
+[package]
+name = "pipeline_scada_forecasting_predicting_flow_and_pressure_with_physics_informed_machine_learning_in_bench"
+description = "Standalone Rust benchmark (no Python)"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "bench"
+path = "src/main.rs"
+
+[dependencies]
+pipeline_scada_forecasting_predicting_flow_and_pressure_with_physics_informed_machine_learning_in_core = { path = "../core" }
