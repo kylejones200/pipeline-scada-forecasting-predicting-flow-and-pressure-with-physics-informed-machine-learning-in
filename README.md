@@ -11,14 +11,7 @@ Pipeline forecasting combines machine learning with physical constraints to gene
 
 Pipeline operations balance competing objectives: maximize throughput to meet customer nominations, maintain pressures within equipment limits, manage compressor loading efficiently, and respond to ambient temperature variations. Traditional control systems react to current conditions, but optimal operation requires anticipating future states to make proactive decisions.
 
-## About
 
-Place the code for this article in this repository.
-The original article export is saved as `article.md`.
-
-## Files
-
-Add your `.ipynb`, `.py`, `.yaml`, `.js`, `.ts`, or other project files here.
 
 ## Rust performance port
 
