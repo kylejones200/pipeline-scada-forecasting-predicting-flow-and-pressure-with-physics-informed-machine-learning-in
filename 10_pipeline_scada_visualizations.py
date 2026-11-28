@@ -1,14 +1,16 @@
 #!/usr/bin/env python3
 import logging
+from pathlib import Path
 
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
-import signalplot
 from sklearn.ensemble import RandomForestRegressor
 from sklearn.gaussian_process import GaussianProcessRegressor
 from sklearn.gaussian_process.kernels import ConstantKernel, Matern, WhiteKernel
 from sklearn.metrics import mean_absolute_error
+
+plt.style.use(Path(__file__).with_name("article.mplstyle"))
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s - %(levelname)s - %(message)s")
 logger = logging.getLogger(__name__)
@@ -142,7 +144,7 @@ def create_main_visualization(plot: bool = False):
         ax3.set_xlabel("Date", fontsize=10)
         ax3.set_ylabel("Pressure (psig)", fontsize=10)
         ax3.legend(loc="upper right", frameon=False, fontsize=9)
-        signalplot.save("10_pipeline_scada_main.png")
+        plt.savefig("10_pipeline_scada_main.png")
     logger.info("✓ Created: 10_pipeline_scada_main.png")
 
 
@@ -243,13 +245,12 @@ def create_accuracy_visualization(plot: bool = False):
         ax2.set_xlabel("Residual (Actual - Predicted)", fontsize=10)
         ax2.set_ylabel("Frequency", fontsize=10)
         ax2.legend(loc="upper left", frameon=False, fontsize=9)
-        signalplot.save("10_pipeline_scada_accuracy.png")
+        plt.savefig("10_pipeline_scada_accuracy.png")
     logger.info("✓ Created: 10_pipeline_scada_accuracy.png")
 
 
 def main():
     """Generate all visualizations."""
-    signalplot.apply(font_family="serif")
     logger.info("PIPELINE SCADA FORECASTING - VISUALIZATION GENERATION")
     logger.info()
     logger.info("Creating visualizations...")
